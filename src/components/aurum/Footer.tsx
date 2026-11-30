@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Phone, Mail, MapPin, Instagram, Linkedin, Facebook } from 'lucide-react';
-import { DEFAULT_APP_LINK, DEFAULT_CONTACT_LINK, EXTERNAL_LINK_PROPS } from '@/lib/site-links';
+import { DEFAULT_APP_LINK, DEFAULT_CONTACT_LINK, EXTERNAL_LINK_PROPS, signupLink } from '@/lib/site-links';
 
 type FooterProps = { appLink?: string; contactLink?: string };
 
@@ -10,7 +10,7 @@ export function Footer({ appLink = DEFAULT_APP_LINK, contactLink = DEFAULT_CONTA
   // Preços/Cases/Blog/Ajuda/Minha Conta/Termos/Privacidade não têm página em
   // nenhum dos dois produtos — omitidos em vez de apontar para link morto.
   const EMPRESA_LINKS = [
-    { label: 'Catálogo', href: appLink, external: true },
+    { label: 'Cadastre-se', href: signupLink(appLink), external: true },
     { label: 'Como Funciona', href: '#contato', external: false },
     { label: 'Sobre nós', href: '#sobre', external: false },
     { label: 'Contato', href: contactLink, external: true },

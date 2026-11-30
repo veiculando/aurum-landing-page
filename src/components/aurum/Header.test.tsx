@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Header } from './Header';
 import { DEFAULT_APP_LINK as APP_LINK, DEFAULT_CONTACT_LINK as CONTACT_LINK } from '@/lib/site-links';
+const SIGNUP_LINK = `${APP_LINK}/cadastre-se`;
 
 describe('Header — navegação e CTA apontam para os destinos corretos', () => {
   it('"Catálogo" leva para a âncora #cobertura, não mais #catalogo', () => {
@@ -17,10 +18,10 @@ describe('Header — navegação e CTA apontam para os destinos corretos', () =>
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
-  it('o CTA "Anuncie" abre o app_link em nova aba', () => {
+  it('o CTA "Anuncie" abre o cadastro do App em nova aba', () => {
     render(<Header />);
     const link = screen.getByRole('link', { name: 'Anuncie' });
-    expect(link).toHaveAttribute('href', APP_LINK);
+    expect(link).toHaveAttribute('href', SIGNUP_LINK);
     expect(link).toHaveAttribute('target', '_blank');
   });
 
