@@ -12,3 +12,16 @@ export const EXTERNAL_LINK_PROPS = {
   target: '_blank',
   rel: 'noopener noreferrer',
 } as const;
+
+// VEI-SUP-64: enquanto o cadastro de locais e peças é revisado, os botões de
+// anunciar levam ao formulário de cadastro do App (aprovação posterior) e não
+// mais ao mapa, que é a página inicial do App.
+export const SIGNUP_PATH = '/cadastre-se';
+
+export function signupLink(appLink: string = DEFAULT_APP_LINK): string {
+  try {
+    return new URL(SIGNUP_PATH, appLink).toString();
+  } catch {
+    return new URL(SIGNUP_PATH, DEFAULT_APP_LINK).toString();
+  }
+}

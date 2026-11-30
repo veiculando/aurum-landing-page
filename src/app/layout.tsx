@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/aurum/Header";
+import { WhatsAppButton } from '@/components/aurum/WhatsAppButton';
 import { Footer } from "@/components/aurum/Footer";
 import { getSiteLinks } from "@/lib/cms";
 
@@ -94,6 +95,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer contactLink={contactLink} appLink={appLink} />
+        <WhatsAppButton contactLink={contactLink} />
       </body>
     </html>
   );

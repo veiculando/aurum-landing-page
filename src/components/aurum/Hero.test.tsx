@@ -23,9 +23,9 @@ describe('Hero exibe o conteúdo revisado dentro dos limites de caracteres', () 
 });
 
 describe('CTAs do Hero apontam para os destinos corretos', () => {
-  it('"Anuncie agora" direciona para app.aurumooh.com.br', () => {
+  it('"Anuncie agora" leva ao cadastro do App, não ao mapa', () => {
     render(<Hero />);
     const cta = screen.getByRole('link', { name: /anuncie agora/i });
-    expect(cta).toHaveAttribute('href', 'https://app.aurumooh.com.br');
+    expect(cta).toHaveAttribute('href', 'https://app.aurumooh.com.br/cadastre-se');
   });
 });

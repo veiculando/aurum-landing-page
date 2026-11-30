@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
-import { DEFAULT_APP_LINK, DEFAULT_CONTACT_LINK, EXTERNAL_LINK_PROPS } from '@/lib/site-links';
+import { DEFAULT_APP_LINK, DEFAULT_CONTACT_LINK, EXTERNAL_LINK_PROPS, signupLink } from '@/lib/site-links';
 
 type HeaderProps = {
   contactLink?: string;
@@ -82,7 +82,7 @@ export function Header({ contactLink = DEFAULT_CONTACT_LINK, appLink = DEFAULT_A
 
           {/* CTA */}
           <a
-            href={appLink}
+            href={signupLink(appLink)}
             {...EXTERNAL_LINK_PROPS}
             className="inline-flex items-center bg-gold-grad text-charcoal font-inter text-[13px] font-bold tracking-wider uppercase py-[11px] px-[26px] rounded-full shadow-[0_4px_18px_rgba(217,180,66,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(217,180,66,0.58)] shrink-0"
           >
@@ -115,7 +115,7 @@ export function Header({ contactLink = DEFAULT_CONTACT_LINK, appLink = DEFAULT_A
             </a>
           ))}
           <a
-            href={appLink}
+            href={signupLink(appLink)}
             {...EXTERNAL_LINK_PROPS}
             onClick={() => setOpen(false)}
             className="block mt-5 text-center bg-gold-grad text-charcoal font-inter text-sm font-bold tracking-wider uppercase py-4 px-7 rounded-full shadow-[0_4px_18px_rgba(217,180,66,0.38)]"
