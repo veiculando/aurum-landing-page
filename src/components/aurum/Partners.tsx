@@ -7,6 +7,8 @@ function PartnerCard({ name, image_url }: { name: string; image_url: string }) {
       <img
         src={image_url}
         alt={name}
+        loading="lazy"
+        decoding="async"
         className="max-h-9 max-w-[120px] object-contain"
       />
       <span className="font-inter text-xs font-semibold text-on-surface tracking-wider text-center">{name}</span>
