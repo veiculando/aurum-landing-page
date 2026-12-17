@@ -9,6 +9,8 @@ export function Footer({ appLink = DEFAULT_APP_LINK, contactLink = DEFAULT_CONTA
   // "Minhas Campanhas" não tem rota ainda (Sprint 11.5 do App WL) e
   // Preços/Cases/Blog/Ajuda/Minha Conta/Termos/Privacidade não têm página em
   // nenhum dos dois produtos — omitidos em vez de apontar para link morto.
+  // VEI-RD-169: Região e Formatos levam às seções da home; "/#" para funcionar
+  // também em /ofertas e na 404 (o Footer está no layout).
   const EMPRESA_LINKS = [
     { label: 'Cadastre-se', href: signupLink(appLink), external: true },
     { label: 'Como Funciona', href: '#contato', external: false },
@@ -21,12 +23,12 @@ export function Footer({ appLink = DEFAULT_APP_LINK, contactLink = DEFAULT_CONTA
     {
       title: 'Região',
       items: ['São José dos Campos', 'Taubaté', 'Jacareí', 'Caraguatatuba', 'Ubatuba', 'São Sebastião']
-        .map(label => ({ label, href: '#', external: false })),
+        .map(label => ({ label, href: '/#cobertura', external: false })),
     },
     {
       title: 'Formatos',
       items: ['Outdoor', 'Relógio de Rua', 'Painéis Digitais', 'Totem & Mobiliário', 'Busdoor', 'Front Light']
-        .map(label => ({ label, href: '#', external: false })),
+        .map(label => ({ label, href: '/#formatos', external: false })),
     },
   ];
 
@@ -113,17 +115,7 @@ export function Footer({ appLink = DEFAULT_APP_LINK, contactLink = DEFAULT_CONTA
           <span className="font-inter text-[13px] text-paper/35">
             © {new Date().getFullYear()} aurum OOH Mídia Exterior. Todos os direitos reservados.
           </span>
-          <div className="flex gap-6">
-            {['Termos de uso', 'Privacidade', 'Cookies'].map(t => (
-              <a
-                key={t}
-                href="#"
-                className="font-inter text-xs text-paper/30 no-underline transition-colors duration-200 hover:text-gold"
-              >
-                {t}
-              </a>
-            ))}
-          </div>
+          {/* VEI-RD-169: Termos, Privacidade e Cookies saem até existirem as páginas. */}
         </div>
       </div>
     </footer>

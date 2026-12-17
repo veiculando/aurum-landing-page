@@ -52,3 +52,19 @@ describe('Footer não expõe links para páginas ou rotas inexistentes', () => {
     }
   });
 });
+
+describe('Footer sem links mortos (VEI-RD-169)', () => {
+  it('Região leva à cobertura e Formatos aos formatos da home', () => {
+    render(<Footer />);
+    expect(screen.getByRole('link', { name: 'Taubaté' })).toHaveAttribute('href', '/#cobertura');
+    expect(screen.getByRole('link', { name: 'Busdoor' })).toHaveAttribute('href', '/#formatos');
+  });
+
+  it('nenhum link das colunas e da barra inferior aponta para "#"', () => {
+    const { container } = render(<Footer />);
+    const mortos = [...container.querySelectorAll('ul a, footer > div > div:last-child a')]
+      .filter(a => a.getAttribute('href') === '#');
+    expect(mortos).toHaveLength(0);
+    expect(screen.queryByText('Termos de uso')).not.toBeInTheDocument();
+  });
+});
