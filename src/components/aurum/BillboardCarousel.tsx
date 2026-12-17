@@ -28,9 +28,16 @@ export function BillboardCarousel({ slides }: { slides: Banner[] }) {
     return () => clearInterval(t);
   }, [paused, next, slides.length]);
 
+  // VEI-RD-187d: o background-image de todos os slides era baixado de uma vez.
+  // Agora só recebe a imagem o slide já exibido, o atual e o próximo (pré-carga
+  // para a transição não piscar).
+  const [vistos, setVistos] = useState<Set<number>>(() => new Set([0]));
+  if (!vistos.has(current)) setVistos(new Set(vistos).add(current));
+
   if (slides.length === 0) return null;
 
   const slide = slides[current];
+  const proximo = (current + 1) % slides.length;
 
   return (
     <section
@@ -87,7 +94,7 @@ export function BillboardCarousel({ slides }: { slides: Banner[] }) {
                   key={s.id}
                   className="absolute inset-0 bg-cover bg-center transition-opacity duration-700 ease-in-out pointer-events-none"
                   style={{
-                    backgroundImage: `url(${s.image_url})`,
+                    backgroundImage: vistos.has(i) || i === current || i === proximo ? `url(${s.image_url})` : undefined,
                     opacity: i === current ? 1 : 0,
                   }}
                 />

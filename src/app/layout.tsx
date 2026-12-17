@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/aurum/Header";
 import { WhatsAppButton } from '@/components/aurum/WhatsAppButton';
 import { Footer } from "@/components/aurum/Footer";
+import { Analytics } from "@/components/aurum/Analytics";
 import { getSiteLinks } from "@/lib/cms";
 import { DESCRIPTION, LOCAL_BUSINESS_JSON_LD, SITE_URL, TITLE } from "@/lib/seo";
 
@@ -74,6 +75,7 @@ export default async function RootLayout({
         </main>
         <Footer contactLink={contactLink} appLink={appLink} />
         <WhatsAppButton contactLink={contactLink} />
+        <Analytics />
       </body>
     </html>
   );
