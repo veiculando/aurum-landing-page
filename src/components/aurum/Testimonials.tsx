@@ -57,7 +57,7 @@ export function TestimonialsView({ depoimentos }: { depoimentos: Depoimento[] })
               <div className="flex items-center gap-3">
                 {avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={avatar_url} alt={author} className="w-11 h-11 rounded-full object-cover" />
+                  <img src={avatar_url} alt={author} loading="lazy" decoding="async" className="w-11 h-11 rounded-full object-cover" />
                 ) : (
                   <div
                     aria-hidden="true"

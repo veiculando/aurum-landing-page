@@ -5,6 +5,7 @@ import { Header } from "@/components/aurum/Header";
 import { WhatsAppButton } from '@/components/aurum/WhatsAppButton';
 import { Footer } from "@/components/aurum/Footer";
 import { getSiteLinks } from "@/lib/cms";
+import { DESCRIPTION, LOCAL_BUSINESS_JSON_LD, SITE_URL, TITLE } from "@/lib/seo";
 
 // Header/Footer buscam contact_link/app_link no Supabase — revalida
 // periodicamente em vez de congelar no build.
@@ -21,10 +22,6 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
-
-const SITE_URL = "https://aurumooh.com.br";
-const TITLE = "Aurum OOH — Conectando Marcas ao Seu Público";
-const DESCRIPTION = "A solução completa em mídia Out of Home (OOH) com o alcance que sua campanha precisa.";
 
 export const metadata: Metadata = {
   // Domínio ainda não está apontado/ativo (confirmado com o cliente em
@@ -52,25 +49,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-  },
-};
-
-// Structured data (schema.org LocalBusiness) — mesmos dados já exibidos no
-// Footer (telefone/e-mail/endereço), sem inventar nada novo.
-const LOCAL_BUSINESS_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Aurum OOH",
-  description: DESCRIPTION,
-  url: SITE_URL,
-  telephone: "+55-11-94477-4353",
-  email: "comercial@aurumooh.com.br",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Rua Francelino Rodrigues, 178 - Vl São Sebastião",
-    addressLocality: "Mogi das Cruzes",
-    addressRegion: "SP",
-    addressCountry: "BR",
   },
 };
 
