@@ -31,3 +31,12 @@ jobs:
 
       - name: Verify Build
         run: npm run build
+
+      # VEI-SUP-88: mesmo gate de npm audit do App e da Exibidora. Reprova
+      # advisory High/Critical novo; os aceitos ficam no allowlist versionado.
+      - name: npm audit (High/Critical)
+        if: always()
+        uses: veiculando/.github/.github/actions/npm-audit-baseline@main
+        with:
+          baseline: .github/npm-audit-allowlist.txt
+          audit-level: high
